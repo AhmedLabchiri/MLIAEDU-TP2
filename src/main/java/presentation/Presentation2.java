@@ -10,7 +10,10 @@ import org.springframework.stereotype.Component;
 @ComponentScan(basePackages = {"dao","metier"})
 public class Presentation2 {
     public static void main(String[] args){
-        ApplicationContext context = new AnnotationConfigApplicationContext(Presentation2.class);
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext();
+        context.getEnvironment().setActiveProfiles("dev");  // Active le profil "dev"
+        context.register((Presentation2.class));
+        context.refresh();
         Imetier metier = context.getBean(Imetier.class);
         System.out.println("Resultat = "+ metier.calcul());
 
